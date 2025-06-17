@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Pharmacien extends Model
+{
+    protected $table = 'pharmaciens';
+	public $timestamps = true;
+
+	protected $casts = [
+		'id_utilisateur' => 'int'
+	];
+
+	protected $fillable = [
+		'nom',
+		'email',
+		'id_utilisateur'
+	];
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, 'id_utilisateur');
+	}
+}
